@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------
+# RSI alert bot - settings (alert-only, no trading)
+# Secrets go in .env (see .env.example), NOT in this file.
+# ---------------------------------------------------------------
+telegram:
+  bot_token: ""                 # leave empty; use TELEGRAM_BOT_TOKEN in .env
+  chat_ids: []                  # leave empty; use TELEGRAM_CHAT_IDS in .env (comma separated)
+  allow_commands: true          # /add /remove /list /set /tf /div /status from those chat ids only
+
+defaults:
+  timeframes: ["15m", "1h", "4h"]   # 1m 5m 15m 30m 1h 4h 1d
+  rsi_period: 14                    # Wilder smoothing (same as TradingView / MetaTrader)
+  upper: 78                         # overbought threshold
+  lower: 26                         # oversold threshold
+
+check_interval_seconds: 60      # how often to check
+cooldown_minutes: 60            # min gap between two alerts of the same type per symbol/timeframe
+alert_on_start: false           # true = also alert on the very first run if RSI is already outside the range
+data_dir: data                  # state.json and settings.json are stored here
+
+divergence:
+  enabled: true                 # regular RSI divergence alerts
+  left: 5                       # candles before a pivot (swing high/low)
+  right: 3                      # candles after a pivot to confirm it -> alert arrives 3 candles late
+  min_bars: 5                   # min distance between two pivots
+  max_bars: 60                  # max distance between two pivots (lookback)
+  recent_bars: 2                # only report fresh divergences
+  bear_rsi_min: 60              # bearish only if first RSI high >= this (null = no filter)
+  bull_rsi_max: 40              # bullish only if first RSI low <= this
+
+# source: yahoo | binance | mt5   (auto-selected when empty)
+#  XAUUSD/GOLD -> Yahoo GC=F (COMEX gold futures, ~10-15 min delayed)
+#  PAXGUSDT    -> Binance (gold-backed token, real-time, 24/7)
+#  EURUSD etc. -> Yahoo EURUSD=X (~1-2 min delayed)
+#  ...USDT     -> Binance (real-time)
+#  mt5         -> your own MetaTrader 5 terminal (EXPERIMENTAL, Windows only, untested)
+symbols:
+  - symbol: XAUUSD
+  - symbol: PAXGUSDT
+    timeframes: ["15m", "1h"]
+  - symbol: EURUSD
+  - symbol: GBPUSD
+  - symbol: BTCUSDT

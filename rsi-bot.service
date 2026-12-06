@@ -1,0 +1,15 @@
+[Unit]
+Description=RSI alert bot (Telegram)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/rsi-bot
+EnvironmentFile=/opt/rsi-bot/.env
+ExecStart=/opt/rsi-bot/.venv/bin/python /opt/rsi-bot/rsi_bot.py
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target
